@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Karya Foto - Jasa Fotografi profesional di Kota Langsa, Aceh untuk wisuda, ulang tahun, dan dokumentasi acara.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me;">
+    <title>Karya Foto - Jasa Fotografi Kota Langsa</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            white: '#FFFFFF',
+                            light: '#F5F5F5',
+                            dark: '#424242',
+                            darker: '#2B2B2B',
+                            gold: '#D4AF37',
+                            goldHover: '#B8962E',
+                            goldSoft: '#FBF7EA'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #424242;
+            overflow-x: hidden;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #E5C76B 50%, #C29D2B 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 35px -10px rgba(66, 66, 66, 0.14);
+        }
+
+        .gallery-item.hidden-item {
+            display: none;
+        }
+
+        /* Bingkai Viewfinder & Pola Film Halus */
+        .viewfinder-grid {
+            background-image:
+                linear-gradient(to right, rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+            background-size: 33.333% 33.333%;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-toast {
+            animation: slideInUp 0.28s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- ================= HEADER & NAVIGASI ================= -->
+    <header class="sticky top-0 z-40 w-full bg-brand-white/95 backdrop-blur-md border-b border-gray-100 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-3">
+                <!-- Logo & Badge Kota Langsa -->
+                <a href="#beranda" class="flex items-center space-x-3 group focus:outline-none min-w-0">
+                    <div class="w-11 h-11 rounded-2xl gold-gradient flex items-center justify-center text-white shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <div class="truncate">
+                        <div class="flex items-center gap-2">
+                            <span class="font-serif text-lg sm:text-xl font-bold text-brand-darker truncate">Karya Foto</span>
+                            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-goldSoft text-brand-darker border border-brand-gold/40">
+                                Kota Langsa
+                            </span>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-widest text-brand-gold font-semibold block">Jasa Fotografi Aceh</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center space-x-6 lg:space-x-8" aria-label="Navigasi Utama">
+                    <a href="#tentang" class="text-sm font-medium text-brand-dark hover:text-brand-gold transition-colors py-2">Tentang</a>
+                    <a href="#galeri" class="text-sm font-medium text-brand-dark hover:text-brand-gold transition-colors py-2">Galeri</a>
+                    <a href="#paket" class="text-sm font-medium text-brand-dark hover:text-brand-gold transition-colors py-2">Paket</a>
+                    <a href="#pemesanan" class="text-sm font-medium text-brand-dark hover:text-brand-gold transition-colors py-2">Pesan</a>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Karya%20Foto%20Langsa%2C%20saya%20ingin%20tanya%20jadwal%20fotografi." target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-brand-dark text-white text-sm font-semibold hover:bg-brand-gold transition-colors shadow-xs inline-flex items-center space-x-2">
+                        <span>WhatsApp</span>
+                    </a>
+                </nav>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-3 rounded-xl text-brand-dark hover:bg-brand-light focus:outline-none focus:ring-2 focus:ring-brand-gold" aria-label="Buka Menu Navigasi">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <div class="px-4 py-1.5">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-goldSoft text-brand-darker border border-brand-gold/40">
+                    Lokasi Layanan: Kota Langsa, Aceh
+                </span>
+            </div>
+            <a href="#tentang" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-dark hover:bg-brand-light hover:text-brand-gold">Tentang</a>
+            <a href="#galeri" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-dark hover:bg-brand-light hover:text-brand-gold">Galeri</a>
+            <a href="#paket" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-dark hover:bg-brand-light hover:text-brand-gold">Paket</a>
+            <a href="#pemesanan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-dark hover:bg-brand-light hover:text-brand-gold">Pesan</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6281234567890?text=Halo%20Karya%20Foto%20Langsa%2C%20saya%20ingin%20konsultasi%20paket%20foto." target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-3.5 rounded-xl bg-brand-gold text-white font-semibold shadow-sm hover:bg-brand-goldHover">
+                    Chat Cepat WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= HERO SECTION DENGAN BINGKAI VIEWFINDER ================= -->
+        <section id="beranda" class="relative bg-brand-light overflow-hidden border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-18 lg:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Kolom Teks Hero -->
+                    <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-white border border-brand-gold/40 shadow-2xs">
+                            <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                            <span class="text-xs font-bold tracking-wider uppercase text-brand-dark">Studio Fotografi • Kota Langsa, Aceh</span>
+                        </div>
+
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-darker leading-tight">
+                            Abadikan Momen Berharga di <span class="text-brand-gold italic">Kota Langsa</span> dengan Frame Penuh Cerita
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-brand-dark/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Karya Foto melayani sesi wisuda, perayaan ulang tahun, akad & syukuran, hingga dokumentasi acara institusi dan komunitas di Kota Langsa dengan hasil warna hangat dan tajam.
+                        </p>
+
+                        <!-- Tombol CTA -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+                            <a href="#galeri" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-brand-gold text-white font-semibold text-sm sm:text-base hover:bg-brand-goldHover transition-all shadow-md text-center">
+                                Lihat Galeri Cerita
+                            </a>
+                            <a href="#paket" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-brand-white text-brand-dark border border-gray-200 font-semibold text-sm sm:text-base hover:border-brand-gold hover:text-brand-gold transition-all text-center">
+                                Pesan Paket Foto
+                            </a>
+                        </div>
+
+                        <!-- Strip Statistik Singkat -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-gray-200/90 max-w-xl mx-auto lg:mx-0">
+                            <div class="bg-brand-white/80 p-3.5 rounded-2xl border border-gray-100">
+                                <p class="font-serif text-xl sm:text-2xl font-bold text-brand-darker">6+ Tahun</p>
+                                <p class="text-xs text-brand-dark/75 mt-0.5">Pengalaman Memotret</p>
+                            </div>
+                            <div class="bg-brand-white/80 p-3.5 rounded-2xl border border-gray-100">
+                                <p class="font-serif text-xl sm:text-2xl font-bold text-brand-gold">620+ Klien</p>
+                                <p class="text-xs text-brand-dark/75 mt-0.5">Langsa & Sekitarnya</p>
+                            </div>
+                            <div class="bg-brand-white/80 p-3.5 rounded-2xl border border-gray-100">
+                                <p class="font-serif text-xl sm:text-2xl font-bold text-brand-darker">48 Jam</p>
+                                <p class="text-xs text-brand-dark/75 mt-0.5">Waktu Kirim Foto</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bingkai Viewfinder Kamera Estetik -->
+                    <div class="lg:col-span-6">
+                        <div class="relative rounded-3xl bg-brand-darker p-3 sm:p-4 shadow-2xl border border-brand-gold/40">
+                            <div class="relative rounded-2xl overflow-hidden bg-brand-white viewfinder-grid border border-brand-gold/30">
+                                <!-- Garis Bidik Sudut Viewfinder -->
+                                <div class="pointer-events-none absolute inset-3 z-10 flex flex-col justify-between">
+                                    <div class="flex justify-between items-start">
+                                        <span class="w-5 h-5 border-t-2 border-l-2 border-brand-gold"></span>
+                                        <span class="px-2.5 py-1 rounded-md bg-brand-darker/85 text-brand-gold text-[11px] font-mono tracking-wider">
+                                            LOC: 4.4683° N, 97.9683° E • LANGSA
+                                        </span>
+                                        <span class="w-5 h-5 border-t-2 border-r-2 border-brand-gold"></span>
+                                    </div>
+
+                                    <!-- Titik Fokus Tengah -->
+                                    <div class="mx-auto w-12 h-12 rounded-full border border-brand-gold/60 flex items-center justify-center">
+                                        <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+                                    </div>
+
+                                    <div class="flex justify-between items-end">
+                                        <span class="w-5 h-5 border-b-2 border-l-2 border-brand-gold"></span>
+                                        <div class="px-3 py-1 rounded-lg bg-brand-darker/90 text-white text-[11px] sm:text-xs font-mono flex items-center space-x-3">
+                                            <span class="text-brand-gold font-semibold">f/1.8</span>
+                                            <span>•</span>
+                                            <span>ISO 100</span>
+                                            <span>•</span>
+                                            <span class="text-brand-gold">RAW</span>
+                                        </div>
+                                        <span class="w-5 h-5 border-b-2 border-r-2 border-brand-gold"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Ilustrasi Komposisi Lensa & Momen Wisuda Langsa -->
+                                <svg viewBox="0 0 640 420" class="w-full h-[300px] sm:h-[400px] block" role="img" aria-label="Ilustrasi Viewfinder Kamera Karya Foto di Kota Langsa">
+                                    <defs>
+                                        <linearGradient id="skyLangsa" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#FBF7EA"/>
+                                            <stop offset="100%" stop-color="#EFE6C8"/>
+                                        </linearGradient>
+                                        <linearGradient id="goldFrame" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#D4AF37"/>
+                                            <stop offset="100%" stop-color="#B8962E"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="640" height="420" fill="url(#skyLangsa)"/>
+                                    <!-- Siluet Pepohonan Taman Kota Langsa -->
+                                    <circle cx="95" cy="245" r="72" fill="#E3D9B8" opacity="0.7"/>
+                                    <circle cx="545" cy="235" r="85" fill="#E3D9B8" opacity="0.65"/>
+                                    <path d="M0 345 Q160 315 320 342 T640 330 L640 420 L0 420 Z" fill="#F5F5F5"/>
+                                    <path d="M0 368 Q210 348 420 368 T640 356 L640 420 L0 420 Z" fill="#E6E0CE"/>
+
+                                    <!-- Bingkai Foto Polaroid/Editorial di Tengah -->
+                                    <rect x="195" y="72" width="250" height="255" rx="16" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/>
+                                    <rect x="213" y="90" width="214" height="175" rx="10" fill="#424242"/>
+                                    <!-- Matahari Sore & Lensa Bokeh -->
+                                    <circle cx="378" cy="134" r="24" fill="#D4AF37" opacity="0.85"/>
+                                    <circle cx="255" cy="125" r="10" fill="#FFFFFF" opacity="0.25"/>
+                                    <!-- Siluet Wisudawan & Toga -->
+                                    <circle cx="320" cy="176" r="22" fill="#F5F5F5"/>
+                                    <path d="M276 265 Q282 206 320 206 Q358 206 364 265 Z" fill="#2B2B2B"/>
+                                    <path d="M304 208 L320 236 L336 208" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+                                    <!-- Topi Toga -->
+                                    <polygon points="320,136 356,149 320,162 284,149" fill="#2B2B2B"/>
+                                    <line x1="348" y1="152" x2="352" y2="175" stroke="#D4AF37" stroke-width="2.5"/>
+                                    <circle cx="352" cy="177" r="3.5" fill="#D4AF37"/>
+
+                                    <!-- Caption Kartu Dalam Frame -->
+                                    <text x="320" y="292" text-anchor="middle" fill="#424242" font-size="13" font-weight="bold">Wisuda Penuh Makna • Kota Langsa</text>
+                                    <text x="320" y="311" text-anchor="middle" fill="#757575" font-size="11">50mm f/1.8 • Cahaya Sore Alami</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TENTANG KAMI DI KOTA LANGSA ================= -->
+        <section id="tentang" class="py-16 sm:py-24 bg-brand-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Tentang Studio Lokal Kami</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-darker">
+                            Studio Fotografi Lokal yang Memahami Karakter <span class="text-brand-gold">Kota Langsa</span>
+                        </h2>
+                        <p class="text-brand-dark/80 text-base leading-relaxed">
+                            Berbasis di jantung <strong>Kota Langsa</strong>, Karya Foto tumbuh mendampingi warga Langsa, Aceh Tamiang, dan sekitarnya dalam mengabadikan momen penting. Kami memadukan <strong>pencahayaan alami tropis</strong> pada sesi luar ruang dengan <strong>pencahayaan studio portabel</strong> untuk ruangan indoor, aula, maupun acara malam hari.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 bg-brand-light p-6 rounded-3xl border border-brand-gold/30">
+                        <p class="text-xs font-bold uppercase tracking-wider text-brand-gold mb-2">Standar Kualitas Karya Foto</p>
+                        <p class="text-sm text-brand-dark leading-relaxed">
+                            Setiap foto dipilih secara manual agar ekspresi wajah, gestur keluarga, dan suasana acara terasa hidup—bukan sekadar jepretan massal, melainkan cerita visual yang layak dipajang bertahun-tahun.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Kartu Alur Kerja Fotografi -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <div class="p-7 rounded-3xl bg-brand-light border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-white text-brand-gold flex items-center justify-center shadow-2xs">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-brand-gold">01 / KONSEP</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-darker mb-2">Konsultasi & Konsep</h3>
+                        <p class="text-sm text-brand-dark/80 leading-relaxed">
+                            Diskusi jadwal, pilihan spot di Kota Langsa (seperti area kampus, taman kota, atau lokasi acara), warna busana, dan mood foto yang Anda inginkan.
+                        </p>
+                    </div>
+
+                    <div class="p-7 rounded-3xl bg-brand-light border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-white text-brand-gold flex items-center justify-center shadow-2xs">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-brand-gold">02 / PEMOTRETAN</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-darker mb-2">Sesi Pemotretan</h3>
+                        <p class="text-sm text-brand-dark/80 leading-relaxed">
+                            Proses pemotretan santai dan terarah dengan kamera full-frame, lensa prime tajam, serta pengaturan cahaya yang menyesuaikan kondisi lokasi.
+                        </p>
+                    </div>
+
+                    <div class="p-7 rounded-3xl bg-brand-light border border-gray-100 card-hover">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-white text-brand-gold flex items-center justify-center shadow-2xs">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-brand-gold">03 / EDITING</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-darker mb-2">Kurasi & Editing Warna</h3>
+                        <p class="text-sm text-brand-dark/80 leading-relaxed">
+                            Kurasi ekspresi terbaik dan penyelarasan warna hangat elegan tanpa berlebihan, siap dikirim rapi melalui tautan unduhan beresolusi tinggi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GALERI PORTOFOLIO & FOTO CERITA ================= -->
+        <section id="galeri" class="py-16 sm:py-24 bg-brand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Galeri Cerita & Hasil Foto</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-darker">Nilai Kualitas Karya Kami Lewat Cerita Nyata</h2>
+                    <p class="text-brand-dark/80 text-sm sm:text-base">
+                        Setiap kartu menampilkan ilustrasi komposisi hasil foto di <strong>Kota Langsa</strong>, detail lensa, dan cerita momennya. Klik kartu untuk membuka pratinjau penuh dan memesan konsep serupa.
+                    </p>
+                </div>
+
+                <!-- Tombol Filter Kategori -->
+                <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" role="tablist" aria-label="Filter Galeri Foto Cerita">
+                    <button type="button" data-filter="semua" class="filter-btn px-5 py-3 rounded-full text-sm font-semibold bg-brand-gold text-white shadow-xs transition-all cursor-pointer">
+                        Semua
+                    </button>
+                    <button type="button" data-filter="wisuda" class="filter-btn px-5 py-3 rounded-full text-sm font-semibold bg-brand-white text-brand-dark hover:text-brand-gold border border-gray-200 transition-all cursor-pointer">
+                        Wisuda
+                    </button>
+                    <button type="button" data-filter="ulang-tahun" class="filter-btn px-5 py-3 rounded-full text-sm font-semibold bg-brand-white text-brand-dark hover:text-brand-gold border border-gray-200 transition-all cursor-pointer">
+                        Ulang Tahun
+                    </button>
+                    <button type="button" data-filter="acara" class="filter-btn px-5 py-3 rounded-full text-sm font-semibold bg-brand-white text-brand-dark hover:text-brand-gold border border-gray-200 transition-all cursor-pointer">
+                        Dokumentasi Acara
+                    </button>
+                </div>
+
+                <!-- Grid 6 Kartu Foto Cerita -->
+                <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Cerita 1: Wisuda -->
+                    <article
+                        class="gallery-item group bg-brand-white rounded-3xl overflow-hidden border border-gray-100 shadow-xs card-hover cursor-pointer flex flex-col justify-between"
+                        data-category="wisuda"
+                        data-category-label="Wisuda"
+                        data-title="Fajar Bahagia di Pelataran Kampus"
+                        data-location="Kampus Unsam, Kota Langsa"
+                        data-lens="50mm f/1.8 • Cahaya Pagi"
+                        data-story="Sesi pagi hari menjelang prosesi wisuda dengan latar pepohonan rindang Kampus Unsam di Kota Langsa. Komposisi depth-of-field dangkal menonjolkan senyum lega wisudawan dan detail kuncir toga keemasan."
+                        data-package="Paket Wisuda - Rp 450.000"
+                    >
+                        <div>
+                            <div class="relative overflow-hidden bg-brand-goldSoft">
+                                <svg viewBox="0 0 480 300" class="w-full h-56 block group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                                    <rect width="480" height="300" fill="#FBF7EA"/>
+                                    <circle cx="385" cy="75" r="38" fill="#D4AF37" opacity="0.35"/>
+                                    <rect x="40" y="185" width="400" height="115" rx="24" fill="#EFE8D2"/>
+                                    <!-- Pilar & Kampus -->
+                                    <rect x="75" y="95" width="12" height="105" fill="#D4AF37" opacity="0.45"/>
+                                    <rect x="390" y="95" width="12" height="105" fill="#D4AF37" opacity="0.45"/>
+                                    <!-- Sosok Wisudawan -->
+                                    <circle cx="240" cy="118" r="24" fill="#424242"/>
+                                    <polygon points="240,78 278,92 240,106 202,92" fill="#2B2B2B"/>
+                                    <line x1="270" y1="95" x2="274" y2="122" stroke="#D4AF37" stroke-width="3"/>
+                                    <path d="M192 225 Q198 152 240 152 Q282 152 288 225 Z" fill="#2B2B2B"/>
+                                    <path d="M222 154 L240 186 L258 154" fill="none" stroke="#D4AF37" stroke-width="4.5"/>
+                                    <rect x="135" y="242" width="210" height="34" rx="17" fill="#FFFFFF"/>
+                                    <text x="240" y="263" text-anchor="middle" fill="#424242" font-size="12" font-weight="bold">Kampus Unsam • 50mm f/1.8</text>
+                                </svg>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-white/95 text-brand-darker shadow-2xs">
+                                    Wisuda
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs font-semibold text-brand-gold">Kampus Unsam, Kota Langsa • 50mm f/1.8</p>
+                                <h3 class="font-serif text-xl font-bold text-brand-darker mt-1">Fajar Bahagia di Pelataran Kampus</h3>
+                                <p class="text-sm text-brand-dark/80 mt-2 leading-relaxed">
+                                    Menangkap langkah penuh syukur selepas wisuda di Kota Langsa dengan tone hangat lembut dan latar bokeh alami.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-brand-darker border-t border-gray-50">
+                            <span>Baca Cerita & Detail</span>
+                            <span class="text-brand-gold group-hover:translate-x-1 transition-transform">Lihat →</span>
+                        </div>
+                    </article>
+
+                    <!-- Cerita 2: Wisuda -->
+                    <article
+                        class="gallery-item group bg-brand-white rounded-3xl overflow-hidden border border-gray-100 shadow-xs card-hover cursor-pointer flex flex-col justify-between"
+                        data-category="wisuda"
+                        data-category-label="Wisuda"
+                        data-title="Pelukan Bangga Bersama Keluarga"
+                        data-location="Taman Kota Langsa"
+                        data-lens="35mm f/2.0 • Sore Emas"
+                        data-story="Di sudut teduh Taman Kota Langsa, potret keluarga tiga generasi ini direkam menggunakan lensa 35mm agar seluruh anggota keluarga masuk dalam bingkai dengan proporsi seimbang dan ekspresi hangat yang tulus."
+                        data-package="Paket Wisuda - Rp 450.000"
+                    >
+                        <div>
+                            <div class="relative overflow-hidden bg-brand-light">
+                                <svg viewBox="0 0 480 300" class="w-full h-56 block group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                                    <rect width="480" height="300" fill="#F5F5F5"/>
+                                    <circle cx="110" cy="110" r="55" fill="#D4AF37" opacity="0.2"/>
+                                    <circle cx="370" cy="120" r="65" fill="#424242" opacity="0.08"/>
+                                    <path d="M0 215 Q240 190 480 215 L480 300 L0 300 Z" fill="#EAE5D5"/>
+                                    <!-- Tiga Sosok Keluarga -->
+                                    <circle cx="185" cy="128" r="19" fill="#616161"/>
+                                    <path d="M155 215 Q160 155 185 155 Q210 155 215 215 Z" fill="#424242"/>
+                                    <circle cx="240" cy="116" r="22" fill="#2B2B2B"/>
+                                    <polygon points="240,80 272,92 240,104 208,92" fill="#2B2B2B"/>
+                                    <path d="M204 215 Q208 146 240 146 Q272 146 276 215 Z" fill="#2B2B2B"/>
+                                    <circle cx="295" cy="130" r="19" fill="#757575"/>
+                                    <path d="M265 215 Q270 157 295 157 Q320 157 325 215 Z" fill="#D4AF37" opacity="0.75"/>
+                                    <rect x="125" y="242" width="230" height="34" rx="17" fill="#FFFFFF"/>
+                                    <text x="240" y="263" text-anchor="middle" fill="#424242" font-size="12" font-weight="bold">Taman Kota Langsa • 35mm f/2.0</text>
+                                </svg>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-white/95 text-brand-darker shadow-2xs">
+                                    Wisuda
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs font-semibold text-brand-gold">Taman Kota Langsa • 35mm f/2.0</p>
+                                <h3 class="font-serif text-xl font-bold text-brand-darker mt-1">Pelukan Bangga Bersama Keluarga</h3>
+                                <p class="text-sm text-brand-dark/80 mt-2 leading-relaxed">
+                                    Komposisi lebar di Taman Kota Langsa yang menyatukan kebanggaan orang tua dan wisudawan dalam satu bingkai hangat.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-brand-darker border-t border-gray-50">
+                            <span>Baca Cerita & Detail</span>
+                            <span class="text-brand-gold group-hover:translate-x-1 transition-transform">Lihat →</span>
+                        </div>
+                    </article>
+
+                    <!-- Cerita 3: Ulang Tahun -->
+                    <article
+                        class="gallery-item group bg-brand-white rounded-3xl overflow-hidden border border-gray-100 shadow-xs card-hover cursor-pointer flex flex-col justify-between"
+                        data-category="ulang-tahun"
+                        data-category-label="Ulang Tahun"
+                        data-title="Cahaya Lilin & Meja Dekorasi Hangat"
+                        data-location="Kafe & Ruang Keluarga, Kota Langsa"
+                        data-lens="35mm f/1.8 • Cahaya Hangat"
+                        data-story="Perayaan ulang tahun intim di Kota Langsa dengan pencahayaan lampu gantung hangat dan nyala lilin kue. Kami menyeimbangkan white balance agar warna emas dekorasi tetap bercahaya tanpa membuat kulit tampak kemerahan."
+                        data-package="Paket Ulang Tahun - Rp 750.000"
+                    >
+                        <div>
+                            <div class="relative overflow-hidden bg-brand-goldSoft">
+                                <svg viewBox="0 0 480 300" class="w-full h-56 block group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                                    <rect width="480" height="300" fill="#FBF7EA"/>
+                                    <!-- Lampu Gantung Hangat -->
+                                    <line x1="120" y1="0" x2="120" y2="68" stroke="#424242" stroke-width="2"/>
+                                    <circle cx="120" cy="76" r="11" fill="#D4AF37"/>
+                                    <line x1="360" y1="0" x2="360" y2="58" stroke="#424242" stroke-width="2"/>
+                                    <circle cx="360" cy="66" r="10" fill="#D4AF37"/>
+                                    <!-- Balon Dekorasi -->
+                                    <ellipse cx="75" cy="140" rx="22" ry="28" fill="#D4AF37" opacity="0.55"/>
+                                    <ellipse cx="405" cy="135" rx="22" ry="28" fill="#424242" opacity="0.22"/>
+                                    <!-- Meja & Kue Ulang Tahun -->
+                                    <rect x="130" y="205" width="220" height="14" rx="7" fill="#424242"/>
+                                    <rect x="190" y="155" width="100" height="50" rx="10" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/>
+                                    <line x1="240" y1="132" x2="240" y2="155" stroke="#424242" stroke-width="3"/>
+                                    <ellipse cx="240" cy="122" rx="7" ry="11" fill="#D4AF37"/>
+                                    <rect x="125" y="242" width="230" height="34" rx="17" fill="#FFFFFF"/>
+                                    <text x="240" y="263" text-anchor="middle" fill="#424242" font-size="12" font-weight="bold">Kota Langsa • 35mm f/1.8</text>
+                                </svg>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-white/95 text-brand-darker shadow-2xs">
+                                    Ulang Tahun
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs font-semibold text-brand-gold">Kota Langsa • 35mm f/1.8</p>
+                                <h3 class="font-serif text-xl font-bold text-brand-darker mt-1">Cahaya Lilin & Meja Dekorasi Hangat</h3>
+                                <p class="text-sm text-brand-dark/80 mt-2 leading-relaxed">
+                                    Merekam detail kue, dekorasi, dan kehangatan perayaan ulang tahun di Kota Langsa dengan nuansa keemasan.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-brand-darker border-t border-gray-50">
+                            <span>Baca Cerita & Detail</span>
+                            <span class="text-brand-gold group-hover:translate-x-1 transition-transform">Lihat →</span>
+                        </div>
+                    </article>
+
+                    <!-- Cerita 4: Ulang Tahun -->
+                    <article
+                        class="gallery-item group bg-brand-white rounded-3xl overflow-hidden border border-gray-100 shadow-xs card-hover cursor-pointer flex flex-col justify-between"
+                        data-category="ulang-tahun"
+                        data-category-label="Ulang Tahun"
+                        data-title="Tawa Ceria Penuh Kejutan"
+                        data-location="Kediaman Klien, Kota Langsa"
+                        data-lens="50mm f/2.0 • Candid Momen"
+                        data-story="Foto candid terbaik sering hadir satu detik setelah kejutan dibuka. Dengan shutter cepat dan lensa 50mm, kami mengabadikan tawa lepas sahabat serta keluarga di Kota Langsa secara natural."
+                        data-package="Paket Ulang Tahun - Rp 750.000"
+                    >
+                        <div>
+                            <div class="relative overflow-hidden bg-brand-light">
+                                <svg viewBox="0 0 480 300" class="w-full h-56 block group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                                    <rect width="480" height="300" fill="#F5F5F5"/>
+                                    <circle cx="240" cy="135" r="82" fill="#FBF7EA"/>
+                                    <!-- Konfeti & Bintang -->
+                                    <circle cx="145" cy="85" r="6" fill="#D4AF37"/>
+                                    <circle cx="335" cy="92" r="7" fill="#D4AF37"/>
+                                    <rect x="170" y="65" width="10" height="10" rx="2" fill="#424242" opacity="0.35"/>
+                                    <rect x="302" y="62" width="10" height="10" rx="2" fill="#424242" opacity="0.35"/>
+                                    <!-- Ekspresi Ceria -->
+                                    <circle cx="240" cy="132" r="32" fill="#424242"/>
+                                    <circle cx="229" cy="127" r="3" fill="#FFFFFF"/>
+                                    <circle cx="251" cy="127" r="3" fill="#FFFFFF"/>
+                                    <path d="M228 141 Q240 154 252 141" fill="none" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"/>
+                                    <path d="M188 220 Q196 172 240 172 Q284 172 292 220 Z" fill="#D4AF37"/>
+                                    <rect x="125" y="242" width="230" height="34" rx="17" fill="#FFFFFF"/>
+                                    <text x="240" y="263" text-anchor="middle" fill="#424242" font-size="12" font-weight="bold">Kota Langsa • 50mm f/2.0</text>
+                                </svg>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-white/95 text-brand-darker shadow-2xs">
+                                    Ulang Tahun
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs font-semibold text-brand-gold">Kota Langsa • 50mm f/2.0</p>
+                                <h3 class="font-serif text-xl font-bold text-brand-darker mt-1">Tawa Ceria Penuh Kejutan</h3>
+                                <p class="text-sm text-brand-dark/80 mt-2 leading-relaxed">
+                                    Menangkap ekspresi spontan yang tulus saat kejutan ulang tahun berlangsung di Kota Langsa.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-brand-darker border-t border-gray-50">
+                            <span>Baca Cerita & Detail</span>
+                            <span class="text-brand-gold group-hover:translate-x-1 transition-transform">Lihat →</span>
+                        </div>
+                    </article>
+
+                    <!-- Cerita 5: Dokumentasi Acara -->
+                    <article
+                        class="gallery-item group bg-brand-white rounded-3xl overflow-hidden border border-gray-100 shadow-xs card-hover cursor-pointer flex flex-col justify-between"
+                        data-category="acara"
+                        data-category-label="Dokumentasi Acara"
+                        data-title="Khidmat Prosesi & Sambutan Resmi"
+                        data-location="Aula & Pendopo, Kota Langsa"
+                        data-lens="24-70mm f/2.8 • Liputan Acara"
+                        data-story="Pada dokumentasi acara keluarga, akad, maupun seminar di Kota Langsa, kami memadukan wide shot panggung utama dan close-up emosi audiens agar alur cerita acara terekam runtut dari awal hingga akhir."
+                        data-package="Paket Dokumentasi Acara - Rp 1.250.000"
+                    >
+                        <div>
+                            <div class="relative overflow-hidden bg-brand-goldSoft">
+                                <svg viewBox="0 0 480 300" class="w-full h-56 block group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                                    <rect width="480" height="300" fill="#FBF7EA"/>
+                                    <!-- Panggung & Backdrop Acara -->
+                                    <rect x="65" y="55" width="350" height="135" rx="18" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/>
+                                    <line x1="240" y1="55" x2="240" y2="190" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="6 4"/>
+                                    <circle cx="240" cy="108" r="24" fill="#424242"/>
+                                    <path d="M205 175 Q212 138 240 138 Q268 138 275 175 Z" fill="#2B2B2B"/>
+                                    <!-- Barisan Tamu / Audiens -->
+                                    <circle cx="120" cy="212" r="12" fill="#757575"/>
+                                    <circle cx="165" cy="212" r="12" fill="#616161"/>
+                                    <circle cx="315" cy="212" r="12" fill="#616161"/>
+                                    <circle cx="360" cy="212" r="12" fill="#757575"/>
+                                    <rect x="115" y="242" width="250" height="34" rx="17" fill="#FFFFFF"/>
+                                    <text x="240" y="263" text-anchor="middle" fill="#424242" font-size="12" font-weight="bold">Aula Kota Langsa • 24-70mm f/2.8</text>
+                                </svg>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-white/95 text-brand-darker shadow-2xs">
+                                    Dokumentasi Acara
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs font-semibold text-brand-gold">Aula Kota Langsa • 24-70mm f/2.8</p>
+                                <h3 class="font-serif text-xl font-bold text-brand-darker mt-1">Khidmat Prosesi & Sambutan Resmi</h3>
+                                <p class="text-sm text-brand-dark/80 mt-2 leading-relaxed">
+                                    Dokumentasi acara menyeluruh di Kota Langsa dengan pencahayaan merata untuk kebutuhan arsip dan publikasi.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-brand-darker border-t border-gray-50">
+                            <span>Baca Cerita & Detail</span>
+                            <span class="text-brand-gold group-hover:translate-x-1 transition-transform">Lihat →</span>
+                        </div>
+                    </article>
+
+                    <!-- Cerita 6: Dokumentasi Acara -->
+                    <article
+                        class="gallery-item group bg-brand-white rounded-3xl overflow-hidden border border-gray-100 shadow-xs card-hover cursor-pointer flex flex-col justify-between"
+                        data-category="acara"
+                        data-category-label="Dokumentasi Acara"
+                        data-title="Semangat Komunitas & Festival Lokal"
+                        data-location="Ruang Publik, Kota Langsa"
+                        data-lens="35mm f/2.0 • Dinamika Gerak"
+                        data-story="Kegiatan komunitas, bazar kreatif, dan silaturahmi warga di Kota Langsa penuh energi gerak. Kami memotret detail interaksi panitia, peserta, serta suasana ruang agar semangat kebersamaannya terasa kuat."
+                        data-package="Paket Dokumentasi Acara - Rp 1.250.000"
+                    >
+                        <div>
+                            <div class="relative overflow-hidden bg-brand-light">
+                                <svg viewBox="0 0 480 300" class="w-full h-56 block group-hover:scale-105 transition-transform duration-500" aria-hidden="true">
+                                    <rect width="480" height="300" fill="#F5F5F5"/>
+                                    <rect x="55" y="65" width="370" height="145" rx="20" fill="#FFFFFF" stroke="#E0E0E0"/>
+                                    <!-- Elemen Komunitas & Kreatif -->
+                                    <rect x="90" y="95" width="120" height="82" rx="12" fill="#FBF7EA" stroke="#D4AF37" stroke-width="1.5"/>
+                                    <circle cx="150" cy="128" r="14" fill="#D4AF37"/>
+                                    <path d="M126 168 Q132 146 150 146 Q168 146 174 168 Z" fill="#424242"/>
+                                    <rect x="235" y="95" width="155" height="82" rx="12" fill="#F5F5F5"/>
+                                    <line x1="255" y1="120" x2="365" y2="120" stroke="#424242" stroke-width="4" stroke-linecap="round"/>
+                                    <line x1="255" y1="140" x2="335" y2="140" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+                                    <line x1="255" y1="158" x2="310" y2="158" stroke="#9E9E9E" stroke-width="3" stroke-linecap="round"/>
+                                    <rect x="115" y="242" width="250" height="34" rx="17" fill="#FFFFFF"/>
+                                    <text x="240" y="263" text-anchor="middle" fill="#424242" font-size="12" font-weight="bold">Kota Langsa • 35mm f/2.0</text>
+                                </svg>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-white/95 text-brand-darker shadow-2xs">
+                                    Dokumentasi Acara
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-xs font-semibold text-brand-gold">Kota Langsa • 35mm f/2.0</p>
+                                <h3 class="font-serif text-xl font-bold text-brand-darker mt-1">Semangat Komunitas & Festival Lokal</h3>
+                                <p class="text-sm text-brand-dark/80 mt-2 leading-relaxed">
+                                    Liputan kegiatan komunitas dan acara publik di Kota Langsa yang menonjolkan interaksi serta suasana meriah.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-brand-darker border-t border-gray-50">
+                            <span>Baca Cerita & Detail</span>
+                            <span class="text-brand-gold group-hover:translate-x-1 transition-transform">Lihat →</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DAFTAR PAKET & HARGA ================= -->
+        <section id="paket" class="py-16 sm:py-24 bg-brand-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Paket Layanan Kota Langsa</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-darker">Pilihan Paket & Harga Transparan</h2>
+                    <p class="text-brand-dark/80 text-sm sm:text-base">
+                        Klik <strong>Pilih Paket</strong> pada paket yang sesuai agar pilihan otomatis terisi di form pemesanan di bawah.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- Paket Wisuda -->
+                    <div class="flex flex-col justify-between p-8 rounded-3xl bg-brand-light border border-gray-200/80 card-hover">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-white text-brand-dark text-xs font-bold">Wisuda</span>
+                                <span class="text-xs font-medium text-brand-dark/70">Sesi 2 Jam</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-darker">Paket Wisuda</h3>
+                            <p class="text-sm text-brand-dark/75 mt-1">Sesi solo, sahabat, atau keluarga di area kampus dan taman Kota Langsa.</p>
+                            <div class="my-6 pb-6 border-b border-gray-200">
+                                <p class="text-3xl font-bold text-brand-darker">Rp 450.000</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-brand-dark">
+                                <li>• 1 Fotografer + Arahan Pose Natural</li>
+                                <li>• 40 Foto Pilihan Edit Tone Elegan</li>
+                                <li>• Seluruh File Original Resolusi Tinggi</li>
+                                <li>• Pengiriman Tautan Cloud Maks. 48 Jam</li>
+                            </ul>
+                        </div>
+                        <button type="button" data-package="Paket Wisuda - Rp 450.000" class="select-package-btn mt-8 w-full py-3.5 px-6 rounded-xl bg-brand-dark text-white font-semibold text-sm hover:bg-brand-gold transition-colors cursor-pointer">
+                            Pilih Paket
+                        </button>
+                    </div>
+
+                    <!-- Paket Ulang Tahun -->
+                    <div class="flex flex-col justify-between p-8 rounded-3xl bg-brand-white border-2 border-brand-gold shadow-lg card-hover">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-goldSoft text-brand-gold text-xs font-bold">Favorit</span>
+                                <span class="text-xs font-medium text-brand-dark/70">Sesi 3 Jam</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-darker">Paket Ulang Tahun</h3>
+                            <p class="text-sm text-brand-dark/75 mt-1">Dokumentasi dekorasi, kue, sesi tiup lilin, dan momen kebersamaan.</p>
+                            <div class="my-6 pb-6 border-b border-gray-100">
+                                <p class="text-3xl font-bold text-brand-gold">Rp 750.000</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-brand-dark">
+                                <li>• 1 Fotografer + Lampu Pencahayaan Tambahan</li>
+                                <li>• 75 Foto Pilihan Edit Warna Hangat</li>
+                                <li>• Potret Keluarga & Candid Tamu Undangan</li>
+                                <li>• Seluruh File Original Resolusi Tinggi</li>
+                            </ul>
+                        </div>
+                        <button type="button" data-package="Paket Ulang Tahun - Rp 750.000" class="select-package-btn mt-8 w-full py-3.5 px-6 rounded-xl bg-brand-gold text-white font-semibold text-sm hover:bg-brand-goldHover transition-colors shadow-sm cursor-pointer">
+                            Pilih Paket
+                        </button>
+                    </div>
+
+                    <!-- Paket Dokumentasi Acara -->
+                    <div class="flex flex-col justify-between p-8 rounded-3xl bg-brand-light border border-gray-200/80 card-hover">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-brand-white text-brand-dark text-xs font-bold">Acara & Event</span>
+                                <span class="text-xs font-medium text-brand-dark/70">Liputan 4 Jam</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-darker">Paket Dokumentasi Acara</h3>
+                            <p class="text-sm text-brand-dark/75 mt-1">Liputan acara keluarga, seminar, instansi, dan kegiatan komunitas di Langsa.</p>
+                            <div class="my-6 pb-6 border-b border-gray-200">
+                                <p class="text-3xl font-bold text-brand-darker">Rp 1.250.000</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-brand-dark">
+                                <li>• Liputan Runtut Panggung, Tamu & Detail Acara</li>
+                                <li>• 120+ Foto Edit Siap Cetak & Publikasi</li>
+                                <li>• 10 Foto Preview Cepat Hari yang Sama</li>
+                                <li>• Seluruh File Master Resolusi Tinggi</li>
+                            </ul>
+                        </div>
+                        <button type="button" data-package="Paket Dokumentasi Acara - Rp 1.250.000" class="select-package-btn mt-8 w-full py-3.5 px-6 rounded-xl bg-brand-dark text-white font-semibold text-sm hover:bg-brand-gold transition-colors cursor-pointer">
+                            Pilih Paket
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FORM PESAN SEDERHANA & TOMBOL WHATSAPP ================= -->
+        <section id="pemesanan" class="py-16 sm:py-24 bg-brand-light">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Pemesanan & Jadwal</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-darker">Pesan Sesi Fotografi di Kota Langsa</h2>
+                    <p class="text-brand-dark/80 text-sm sm:text-base">
+                        Lengkapi data singkat di bawah ini untuk menyimpan draf pesanan di halaman atau langsung mengirim ringkasan ke WhatsApp kami.
+                    </p>
+                </div>
+
+                <div class="bg-brand-white p-6 sm:p-10 rounded-3xl shadow-md border border-gray-100">
+                    <form id="booking-form" novalidate class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-name" class="block text-sm font-semibold text-brand-darker mb-1.5">Nama Lengkap <span class="text-red-500">*</span></label>
+                                <input type="text" id="client-name" name="clientName" required maxlength="80" placeholder="Contoh: Putri Maulida" class="w-full px-4 py-3 rounded-xl bg-brand-light border border-gray-200 text-brand-darker text-sm focus:outline-none focus:border-brand-gold focus:bg-white">
+                                <p id="error-name" class="hidden text-xs text-red-600 mt-1"></p>
+                            </div>
+
+                            <div>
+                                <label for="client-whatsapp" class="block text-sm font-semibold text-brand-darker mb-1.5">Nomor WhatsApp <span class="text-red-500">*</span></label>
+                                <input type="tel" id="client-whatsapp" name="clientWhatsapp" required maxlength="16" placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl bg-brand-light border border-gray-200 text-brand-darker text-sm focus:outline-none focus:border-brand-gold focus:bg-white">
+                                <p id="error-whatsapp" class="hidden text-xs text-red-600 mt-1"></p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="package-select" class="block text-sm font-semibold text-brand-darker mb-1.5">Jenis Acara / Paket <span class="text-red-500">*</span></label>
+                                <select id="package-select" name="packageSelect" required class="w-full px-4 py-3 rounded-xl bg-brand-light border border-gray-200 text-brand-darker text-sm focus:outline-none focus:border-brand-gold focus:bg-white">
+                                    <option value="">-- Pilih Paket Layanan --</option>
+                                    <option value="Paket Wisuda - Rp 450.000">Paket Wisuda - Rp 450.000</option>
+                                    <option value="Paket Ulang Tahun - Rp 750.000">Paket Ulang Tahun - Rp 750.000</option>
+                                    <option value="Paket Dokumentasi Acara - Rp 1.250.000">Paket Dokumentasi Acara - Rp 1.250.000</option>
+                                </select>
+                                <p id="error-package" class="hidden text-xs text-red-600 mt-1"></p>
+                            </div>
+
+                            <div>
+                                <label for="event-date" class="block text-sm font-semibold text-brand-darker mb-1.5">Tanggal Acara <span class="text-red-500">*</span></label>
+                                <input type="date" id="event-date" name="eventDate" required class="w-full px-4 py-3 rounded-xl bg-brand-light border border-gray-200 text-brand-darker text-sm focus:outline-none focus:border-brand-gold focus:bg-white">
+                                <p id="error-date" class="hidden text-xs text-red-600 mt-1"></p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="event-location-notes" class="block text-sm font-semibold text-brand-darker mb-1.5">Lokasi & Catatan di Kota Langsa</label>
+                            <textarea id="event-location-notes" name="eventLocationNotes" rows="3" maxlength="300" placeholder="Contoh: Kampus Unsam atau Taman Kota Langsa, jam 08.30 WIB, konsep foto keluarga..." class="w-full px-4 py-3 rounded-xl bg-brand-light border border-gray-200 text-brand-darker text-sm focus:outline-none focus:border-brand-gold focus:bg-white"></textarea>
+                        </div>
+
+                        <!-- Dua Tombol Utama: Simpan/Konfirmasi di Halaman & Kirim Ringkasan ke WhatsApp -->
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3.5">
+                            <button type="button" id="save-order-btn" class="flex-1 py-3.5 px-6 rounded-xl bg-brand-dark text-white font-semibold text-sm hover:bg-brand-darker transition-colors cursor-pointer">
+                                Simpan & Konfirmasi Pesanan
+                            </button>
+                            <button type="submit" id="send-wa-btn" class="flex-1 py-3.5 px-6 rounded-xl bg-brand-gold text-white font-semibold text-sm hover:bg-brand-goldHover transition-colors shadow-sm cursor-pointer">
+                                Kirim Ringkasan ke WhatsApp
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Box Konfirmasi Pesanan Tersimpan (Dirender aman memakai textContent) -->
+                    <div id="order-confirmation-box" class="hidden mt-6 p-5 rounded-2xl bg-brand-goldSoft border border-brand-gold/40 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-brand-darker">Konfirmasi Draf Pesanan (Kota Langsa)</h3>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-brand-gold text-white">Tersimpan</span>
+                        </div>
+                        <p class="text-xs text-brand-dark">Nama: <strong id="conf-name"></strong></p>
+                        <p class="text-xs text-brand-dark">WhatsApp: <strong id="conf-wa"></strong></p>
+                        <p class="text-xs text-brand-dark">Paket: <strong id="conf-pkg"></strong></p>
+                        <p class="text-xs text-brand-dark">Tanggal Acara: <strong id="conf-date"></strong></p>
+                        <p class="text-xs text-brand-dark">Lokasi & Catatan: <strong id="conf-notes"></strong></p>
+                        <div class="pt-2">
+                            <a id="conf-wa-link" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-brand-gold text-white text-xs font-semibold hover:bg-brand-goldHover transition-colors">
+                                Buka Chat WhatsApp dengan Ringkasan Ini
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-brand-darker text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-xl font-bold text-white">Karya Foto</p>
+                <p class="text-xs text-gray-300 mt-1">Jasa Fotografi Wisuda, Ulang Tahun & Dokumentasi Acara • Kota Langsa, Aceh</p>
+            </div>
+            <p class="text-xs text-gray-400">&copy; <span id="current-year">2026</span> Karya Foto Kota Langsa.</p>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL LIGHTBOX DETAIL CERITA ================= -->
+    <div id="story-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-2xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+        <div class="relative max-w-2xl w-full bg-brand-white rounded-3xl overflow-hidden shadow-2xl border border-brand-gold/30 max-h-[90vh] overflow-y-auto">
+            <button id="close-story-modal" type="button" aria-label="Tutup Detail Cerita" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-brand-white text-brand-darker hover:bg-brand-gold hover:text-white flex items-center justify-center shadow-md transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Wadah SVG Ilustrasi Cerita -->
+            <div id="story-modal-visual" class="w-full bg-brand-goldSoft"></div>
+
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                    <span id="story-modal-category" class="px-3 py-1 rounded-full bg-brand-goldSoft text-brand-gold"></span>
+                    <span id="story-modal-location" class="px-3 py-1 rounded-full bg-brand-light text-brand-dark"></span>
+                    <span id="story-modal-lens" class="px-3 py-1 rounded-full bg-brand-light text-brand-dark font-mono"></span>
+                </div>
+
+                <h3 id="story-modal-title" class="font-serif text-2xl font-bold text-brand-darker"></h3>
+                <p id="story-modal-desc" class="text-sm sm:text-base text-brand-dark/85 leading-relaxed"></p>
+
+                <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                    <button id="book-similar-btn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-brand-gold text-white font-semibold text-sm hover:bg-brand-goldHover transition-colors shadow-sm cursor-pointer">
+                        Pesan Konsep Serupa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-24 right-4 left-4 sm:left-auto sm:w-96 z-50 space-y-2.5 pointer-events-none" aria-live="polite"></div>
+
+    <!-- ================= JAVASCRIPT INTERAKTIF AMAN ================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            const ADMIN_WHATSAPP = '6281234567890';
+            let activeSimilarPackage = '';
+
+            // Tahun footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = String(new Date().getFullYear());
+            }
+
+            // Tanggal minimum input tanggal acara
+            const eventDateInput = document.getElementById('event-date');
+            if (eventDateInput) {
+                eventDateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+            }
+
+            // Toast notification (tanpa alert/confirm)
+            function showToast(title, message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+
+                const toast = document.createElement('div');
+                toast.className = 'animate-toast pointer-events-auto p-4 rounded-2xl shadow-xl border flex items-start space-x-3 bg-white ' +
+                    (type === 'error' ? 'border-red-300' : 'border-brand-gold/50');
+
+                const badge = document.createElement('div');
+                badge.className = 'w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-white font-bold text-sm ' +
+                    (type === 'error' ? 'bg-red-500' : 'bg-brand-gold');
+                badge.textContent = type === 'error' ? '!' : '✓';
+
+                const body = document.createElement('div');
+                body.className = 'flex-1';
+
+                const tEl = document.createElement('p');
+                tEl.className = 'text-sm font-bold text-brand-darker';
+                tEl.textContent = title;
+
+                const mEl = document.createElement('p');
+                mEl.className = 'text-xs text-brand-dark/80 mt-0.5';
+                mEl.textContent = message;
+
+                body.appendChild(tEl);
+                body.appendChild(mEl);
+                toast.appendChild(badge);
+                toast.appendChild(body);
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.25s ease';
+                    setTimeout(() => toast.remove(), 250);
+                }, 4000);
+            }
+
+            // Menu mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            function setMobileMenu(open) {
+                if (!mobileMenu || !mobileMenuBtn) return;
+                mobileMenu.classList.toggle('hidden', !open);
+                iconOpen.classList.toggle('hidden', open);
+                iconClose.classList.toggle('hidden', !open);
+                mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
+                    setMobileMenu(!isOpen);
+                });
+            }
+
+            document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                link.addEventListener('click', () => setMobileMenu(false));
+            });
+
+            // Filter kategori galeri
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach((b) => {
+                        b.classList.remove('bg-brand-gold', 'text-white', 'shadow-xs');
+                        b.classList.add('bg-brand-white', 'text-brand-dark', 'border', 'border-gray-200');
+                    });
+
+                    btn.classList.remove('bg-brand-white', 'text-brand-dark', 'border', 'border-gray-200');
+                    btn.classList.add('bg-brand-gold', 'text-white', 'shadow-xs');
+
+                    galleryItems.forEach((item) => {
+                        const itemCat = item.getAttribute('data-category');
+                        item.classList.toggle('hidden-item', !(filter === 'semua' || itemCat === filter));
+                    });
+                });
+            });
+
+            // Modal lightbox cerita & tombol "Pesan Konsep Serupa"
+            const storyModal = document.getElementById('story-modal');
+            const storyModalVisual = document.getElementById('story-modal-visual');
+            const storyModalCat = document.getElementById('story-modal-category');
+            const storyModalLoc = document.getElementById('story-modal-location');
+            const storyModalLens = document.getElementById('story-modal-lens');
+            const storyModalTitle = document.getElementById('story-modal-title');
+            const storyModalDesc = document.getElementById('story-modal-desc');
+            const closeStoryModalBtn = document.getElementById('close-story-modal');
+            const bookSimilarBtn = document.getElementById('book-similar-btn');
+            const packageSelect = document.getElementById('package-select');
+            const notesInput = document.getElementById('event-location-notes');
+            const bookingSection = document.getElementById('pemesanan');
+
+            function closeStoryModal() {
+                if (storyModal) {
+                    storyModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            galleryItems.forEach((item) => {
+                item.addEventListener('click', () => {
+                    const svgEl = item.querySelector('svg');
+                    if (storyModalVisual) {
+                        storyModalVisual.replaceChildren();
+                        if (svgEl) {
+                            const clonedSvg = svgEl.cloneNode(true);
+                            clonedSvg.setAttribute('class', 'w-full h-60 sm:h-72 block');
+                            storyModalVisual.appendChild(clonedSvg);
+                        }
+                    }
+
+                    if (storyModalCat) storyModalCat.textContent = item.getAttribute('data-category-label') || 'Cerita';
+                    if (storyModalLoc) storyModalLoc.textContent = item.getAttribute('data-location') || 'Kota Langsa';
+                    if (storyModalLens) storyModalLens.textContent = item.getAttribute('data-lens') || '';
+                    if (storyModalTitle) storyModalTitle.textContent = item.getAttribute('data-title') || '';
+                    if (storyModalDesc) storyModalDesc.textContent = item.getAttribute('data-story') || '';
+                    activeSimilarPackage = item.getAttribute('data-package') || '';
+
+                    if (storyModal) {
+                        storyModal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+
+            if (closeStoryModalBtn) {
+                closeStoryModalBtn.addEventListener('click', closeStoryModal);
+            }
+
+            if (storyModal) {
+                storyModal.addEventListener('click', (e) => {
+                    if (e.target === storyModal) closeStoryModal();
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && storyModal && !storyModal.classList.contains('hidden')) {
+                    closeStoryModal();
+                }
+            });
+
+            if (bookSimilarBtn) {
+                bookSimilarBtn.addEventListener('click', () => {
+                    const conceptTitle = storyModalTitle ? storyModalTitle.textContent : '';
+                    const conceptLoc = storyModalLoc ? storyModalLoc.textContent : 'Kota Langsa';
+
+                    if (packageSelect && activeSimilarPackage) {
+                        packageSelect.value = activeSimilarPackage;
+                    }
+                    if (notesInput && conceptTitle) {
+                        notesInput.value = `Konsep serupa: ${conceptTitle} (${conceptLoc})`;
+                    }
+
+                    closeStoryModal();
+                    if (bookingSection) {
+                        bookingSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    showToast('Konsep Dipilih', `Konsep "${conceptTitle}" telah dimasukkan ke form pemesanan.`);
+                });
+            }
+
+            // Tombol "Pilih Paket" pada daftar paket
+            document.querySelectorAll('.select-package-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const chosenPkg = btn.getAttribute('data-package');
+                    if (packageSelect && chosenPkg) {
+                        packageSelect.value = chosenPkg;
+                    }
+                    if (bookingSection) {
+                        bookingSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    showToast('Paket Dipilih', `${chosenPkg} dipilih untuk pemesanan di Kota Langsa.`);
+                });
+            });
+
+            // Validasi & pemrosesan form pesan
+            function sanitizeText(str) {
+                return str.replace(/[<>]/g, '').trim();
+            }
+
+            function setFieldError(id, msg) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.toggle('hidden', !msg);
+            }
+
+            function validateBookingForm() {
+                const name = sanitizeText(document.getElementById('client-name').value);
+                const whatsapp = sanitizeText(document.getElementById('client-whatsapp').value);
+                const pkg = sanitizeText(document.getElementById('package-select').value);
+                const date = sanitizeText(document.getElementById('event-date').value);
+                const notes = sanitizeText(document.getElementById('event-location-notes').value) || 'Kota Langsa (detail menyusul)';
+
+                let ok = true;
+
+                if (name.length < 3) {
+                    setFieldError('error-name', 'Nama lengkap minimal 3 karakter.');
+                    ok = false;
+                } else {
+                    setFieldError('error-name', '');
+                }
+
+                const digits = whatsapp.replace(/\D/g, '');
+                if (!/^[0-9+\s-]{9,16}$/.test(whatsapp) || digits.length < 9) {
+                    setFieldError('error-whatsapp', 'Masukkan nomor WhatsApp yang valid (minimal 9 digit).');
+                    ok = false;
+                } else {
+                    setFieldError('error-whatsapp', '');
+                }
+
+                if (!pkg) {
+                    setFieldError('error-package', 'Pilih salah satu jenis acara / paket.');
+                    ok = false;
+                } else {
+                    setFieldError('error-package', '');
+                }
+
+                if (!date) {
+                    setFieldError('error-date', 'Pilih tanggal acara.');
+                    ok = false;
+                } else {
+                    setFieldError('error-date', '');
+                }
+
+                if (!ok) {
+                    showToast('Data Belum Lengkap', 'Periksa kolom bertanda merah sebelum melanjutkan.', 'error');
+                    return null;
+                }
+
+                return { name, whatsapp, pkg, date, notes };
+            }
+
+            function renderConfirmation(data) {
+                document.getElementById('conf-name').textContent = data.name;
+                document.getElementById('conf-wa').textContent = data.whatsapp;
+                document.getElementById('conf-pkg').textContent = data.pkg;
+                document.getElementById('conf-date').textContent = data.date;
+                document.getElementById('conf-notes').textContent = data.notes;
+
+                const message =
+                    `Halo Karya Foto Kota Langsa, saya ingin pesan sesi fotografi:\n\n` +
+                    `• Nama: ${data.name}\n` +
+                    `• No. WA: ${data.whatsapp}\n` +
+                    `• Paket: ${data.pkg}\n` +
+                    `• Tanggal: ${data.date}\n` +
+                    `• Lokasi/Catatan: ${data.notes}`;
+
+                const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`;
+                const waLink = document.getElementById('conf-wa-link');
+                if (waLink) {
+                    waLink.setAttribute('href', waUrl);
+                }
+
+                const box = document.getElementById('order-confirmation-box');
+                if (box) {
+                    box.classList.remove('hidden');
+                }
+
+                return waUrl;
+            }
+
+            const saveOrderBtn = document.getElementById('save-order-btn');
+            const bookingForm = document.getElementById('booking-form');
+
+            if (saveOrderBtn) {
+                saveOrderBtn.addEventListener('click', () => {
+                    const data = validateBookingForm();
+                    if (!data) return;
+                    renderConfirmation(data);
+                    showToast('Pesanan Tersimpan', 'Draf pesanan Anda telah ditampilkan di halaman.');
+                });
+            }
+
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const data = validateBookingForm();
+                    if (!data) return;
+                    const waUrl = renderConfirmation(data);
+                    showToast('Mengarahkan ke WhatsApp', 'Ringkasan pesanan siap dikirim ke admin Karya Foto Langsa.');
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
